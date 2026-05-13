@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mi Tienda</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+    margin: 0;
+}
+
+header {
+    background: #1e293b;
+    padding: 20px;
+    text-align: center;
+}
+
+.card {
+    background: #1e293b;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 400px;
+    text-align: center;
+}
+
+.btn {
+    background: #38bdf8;
+    color: black;
+    padding: 10px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Mi Tienda 🔥</h1>
+    <p>Paga fácil con Yape</p>
+</header>
+
+<div class="card">
+    <h2>Producto: Curso</h2>
+    <p>Precio: S/ </p>
+
+    <img src="qr-yape.png" width="200">
+
+    <br><br>
+
+    <input type="text" id="nombre" placeholder="Tu nombre">
+    <br><br>
+
+    <button onclick="enviar()" class="btn">Confirmar pago</button>
+</div>
+
+<script>
+function enviar() {
+    let nombre = document.getElementById("nombre").value;
+
+    let mensaje = `Hola, soy ${nombre}. Ya realicé el pago por Yape del Curso (S/). Adjuntaré comprobante.`;
+
+    window.open(`https://wa.me/51935788604?text=${encodeURIComponent(mensaje)}`);
+}
+</script>
+
+</body>
+</html>
